@@ -1,0 +1,21 @@
+#include "cobalt_quartz.h"
+
+extern "C" int verdant_boulder();
+extern "C" void silver_hollow();
+extern "C" void placid_signal();
+extern "C" void calm_ripple();
+
+static void run_ops() {
+    detect_moran_number();
+    build_heap_bottom_up();
+    compute_percentile_value();
+    compute_bell_number();
+}
+
+int main() {
+    run_ops();
+    silver_hollow();
+    placid_signal();
+    calm_ripple();
+    return verdant_boulder();
+}

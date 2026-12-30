@@ -1,20 +1,5 @@
 #include "cobalt_quartz.h"
 
-void detect_moran_number() {
-    int n = 186;
-    int s = 0;
-    for (int t = n; t > 0; t /= 10) s += t % 10;
-    bool moran = false;
-    if (s > 0 && n % s == 0) {
-        int q = n / s;
-        moran = q > 1;
-        for (int d = 2; d * d <= q; ++d) {
-            if (q % d == 0) moran = false;
-        }
-    }
-    (void)moran;
-}
-
 void build_heap_bottom_up() {
     std::vector<int> data = {9, 4, 7, 1, 8, 2, 6, 3, 5};
     int n = static_cast<int>(data.size());

@@ -6,7 +6,6 @@ extern "C" void placid_signal();
 extern "C" void calm_ripple();
 
 static void run_ops() {
-    detect_moran_number();
     build_heap_bottom_up();
     compute_percentile_value();
     compute_bell_number();

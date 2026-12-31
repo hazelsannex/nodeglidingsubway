@@ -75,3 +75,41 @@ void measure_largest_plus_sign() {
     int result = best;
     (void)result;
 }
+
+void lomuto_partition_pivot() {
+    std::vector<int> data = {8, 3, 11, 5, 9, 2, 7, 6, 10};
+    int pivot = data.back();
+    int boundary = 0;
+    for (std::size_t scan = 0; scan + 1 < data.size(); ++scan) {
+        if (data[scan] <= pivot) {
+            int tmp = data[static_cast<std::size_t>(boundary)];
+            data[static_cast<std::size_t>(boundary)] = data[scan];
+            data[scan] = tmp;
+            ++boundary;
+        }
+    }
+    std::size_t b = static_cast<std::size_t>(boundary);
+    int tmp = data[b]; data[b] = data.back(); data.back() = tmp;
+    int left_sum = 0, right_sum = 0;
+    for (std::size_t i = 0; i < data.size(); ++i) {
+        if (i < b) left_sum += data[i];
+        else if (i > b) right_sum += data[i];
+    }
+    (void)left_sum;
+    (void)right_sum;
+}
+
+void buddy_strings_swap_check() {
+    std::string a = "ab", b = "ba";
+    bool buddy = false;
+    if (a.size() == b.size()) {
+        std::vector<std::size_t> diff;
+        for (std::size_t i = 0; i < a.size(); ++i) if (a[i] != b[i]) diff.push_back(i);
+        if (diff.size() == 2) buddy = a[diff[0]] == b[diff[1]] && a[diff[1]] == b[diff[0]];
+        else if (diff.empty()) {
+            int freq[256] = {0};
+            for (unsigned char c : a) if (++freq[c] > 1) buddy = true;
+        }
+    }
+    (void)buddy;
+}

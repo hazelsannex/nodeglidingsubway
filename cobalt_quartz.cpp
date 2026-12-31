@@ -113,3 +113,37 @@ void buddy_strings_swap_check() {
     }
     (void)buddy;
 }
+
+void find_shortest_word() {
+    std::vector<std::string> words;
+    std::string text = "every cloud has a silver lining";
+    std::size_t pos = 0;
+    while (pos < text.size()) {
+        std::size_t sp = text.find(' ', pos);
+        if (sp == std::string::npos) sp = text.size();
+        if (sp > pos) words.push_back(text.substr(pos, sp - pos));
+        pos = sp + 1;
+    }
+    std::string shortest = words.empty() ? "" : words[0];
+    for (const auto& w : words) if (w.size() < shortest.size()) shortest = w;
+    (void)shortest;
+}
+
+void compute_luhn_mod10_sum_digits() {
+    std::vector<std::string> cards = {"4539578763621486", "6011000990139424", "1234567812345678"};
+    int accepted = 0;
+    for (const std::string& card : cards) {
+        int sum = 0;
+        for (std::size_t i = 0; i < card.size(); ++i) {
+            int digit = card[card.size() - 1 - i] - '0';
+            if (i % 2 == 1) {
+                digit *= 2;
+                digit = digit / 10 + digit % 10;
+            }
+            sum += digit;
+        }
+        accepted += sum % 10 == 0 ? 1 : 0;
+    }
+    int result = accepted;
+    (void)result;
+}

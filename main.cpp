@@ -13,6 +13,8 @@ static void run_ops() {
     measure_largest_plus_sign();
     lomuto_partition_pivot();
     buddy_strings_swap_check();
+    find_shortest_word();
+    compute_luhn_mod10_sum_digits();
 }
 
 int main() {

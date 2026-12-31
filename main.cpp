@@ -9,6 +9,8 @@ static void run_ops() {
     build_heap_bottom_up();
     compute_percentile_value();
     compute_bell_number();
+    detect_moran_number();
+    measure_largest_plus_sign();
 }
 
 int main() {

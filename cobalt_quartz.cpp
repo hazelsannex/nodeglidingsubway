@@ -43,3 +43,35 @@ void compute_bell_number() {
     long long bell = triangle[n][0];
     (void)bell;
 }
+
+void detect_moran_number() {
+    int n = 186;
+    int s = 0;
+    for (int t = n; t > 0; t /= 10) s += t % 10;
+    bool moran = false;
+    if (s > 0 && n % s == 0) {
+        int q = n / s;
+        moran = q > 1;
+        for (int d = 2; d * d <= q; ++d) {
+            if (q % d == 0) moran = false;
+        }
+    }
+    (void)moran;
+}
+
+void measure_largest_plus_sign() {
+    const int n = 5;
+    std::vector<std::pair<int, int>> mines = {{4, 2}};
+    std::vector<std::vector<int>> grid(n, std::vector<int>(n, 1));
+    for (auto [r, c] : mines) grid[r][c] = 0;
+    int best = 0;
+    for (int r = 0; r < n; ++r)
+        for (int c = 0; c < n; ++c) {
+            int order = 0;
+            while (r - order >= 0 && r + order < n && c - order >= 0 && c + order < n &&
+                   grid[r - order][c] && grid[r + order][c] && grid[r][c - order] && grid[r][c + order]) order++;
+            if (order > best) best = order;
+        }
+    int result = best;
+    (void)result;
+}

@@ -99,21 +99,6 @@ void lomuto_partition_pivot() {
     (void)right_sum;
 }
 
-void buddy_strings_swap_check() {
-    std::string a = "ab", b = "ba";
-    bool buddy = false;
-    if (a.size() == b.size()) {
-        std::vector<std::size_t> diff;
-        for (std::size_t i = 0; i < a.size(); ++i) if (a[i] != b[i]) diff.push_back(i);
-        if (diff.size() == 2) buddy = a[diff[0]] == b[diff[1]] && a[diff[1]] == b[diff[0]];
-        else if (diff.empty()) {
-            int freq[256] = {0};
-            for (unsigned char c : a) if (++freq[c] > 1) buddy = true;
-        }
-    }
-    (void)buddy;
-}
-
 void find_shortest_word() {
     std::vector<std::string> words;
     std::string text = "every cloud has a silver lining";
@@ -127,23 +112,4 @@ void find_shortest_word() {
     std::string shortest = words.empty() ? "" : words[0];
     for (const auto& w : words) if (w.size() < shortest.size()) shortest = w;
     (void)shortest;
-}
-
-void compute_luhn_mod10_sum_digits() {
-    std::vector<std::string> cards = {"4539578763621486", "6011000990139424", "1234567812345678"};
-    int accepted = 0;
-    for (const std::string& card : cards) {
-        int sum = 0;
-        for (std::size_t i = 0; i < card.size(); ++i) {
-            int digit = card[card.size() - 1 - i] - '0';
-            if (i % 2 == 1) {
-                digit *= 2;
-                digit = digit / 10 + digit % 10;
-            }
-            sum += digit;
-        }
-        accepted += sum % 10 == 0 ? 1 : 0;
-    }
-    int result = accepted;
-    (void)result;
 }

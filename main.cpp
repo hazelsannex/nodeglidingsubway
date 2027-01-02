@@ -12,7 +12,6 @@ static void run_ops() {
     detect_moran_number();
     measure_largest_plus_sign();
     lomuto_partition_pivot();
-    find_shortest_word();
 }
 
 int main() {
